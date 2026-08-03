@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+.env
+.notion-agent-readiness.json
+.notion-agent-readiness.json.tmp
+.DS_Store
+npm-debug.log*
+*.log

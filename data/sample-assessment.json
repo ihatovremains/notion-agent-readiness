@@ -1,0 +1,25 @@
+{
+  "_note": "Illustrative public-demo items only — simplified stand-ins, not a validated production assessment or any client framework.",
+  "categories": [
+    "Responsibility boundaries",
+    "Approval & escalation",
+    "Audit & traceability",
+    "Data access & identity",
+    "Fallback & exceptions",
+    "Evaluation & monitoring"
+  ],
+  "items": [
+    { "id": "RB-01", "category": "Responsibility boundaries", "item": "Human/AI role split is written down", "question": "For this workflow, is it documented which steps the agent performs and which steps a human owns?", "sampleScore": 2 },
+    { "id": "RB-02", "category": "Responsibility boundaries", "item": "Autonomy ceiling is explicit", "question": "Is there an agreed maximum autonomy level (L0–L5) for this workflow, approved by the business owner?", "sampleScore": 2 },
+    { "id": "AP-01", "category": "Approval & escalation", "item": "Approval gates are defined", "question": "Are the actions that always require human approval enumerated (not implied)?", "sampleScore": 3 },
+    { "id": "AP-02", "category": "Approval & escalation", "item": "Escalation path exists", "question": "When the agent is uncertain or blocked, is there a named escalation owner and channel?", "sampleScore": 1 },
+    { "id": "AU-01", "category": "Audit & traceability", "item": "Actions are logged", "question": "Is every agent action recorded with timestamp, actor, input, and outcome?", "sampleScore": 2 },
+    { "id": "AU-02", "category": "Audit & traceability", "item": "Decisions are reviewable", "question": "Can a reviewer reconstruct why the agent took an action (inputs and rules/prompt version)?", "sampleScore": 1 },
+    { "id": "DA-01", "category": "Data access & identity", "item": "Agent identity is separated", "question": "Does the agent act under its own identity/credentials, distinct from any employee account?", "sampleScore": 2 },
+    { "id": "DA-02", "category": "Data access & identity", "item": "Least-privilege scopes", "question": "Are the agent's data scopes limited to what this workflow requires?", "sampleScore": 2 },
+    { "id": "FB-01", "category": "Fallback & exceptions", "item": "Safe fallback is defined", "question": "If the agent fails mid-workflow, is there a defined safe state and a human handoff?", "sampleScore": 2 },
+    { "id": "FB-02", "category": "Fallback & exceptions", "item": "Exception queue exists", "question": "Do out-of-policy cases land in a visible queue with an owner, instead of silently stopping?", "sampleScore": 2 },
+    { "id": "EV-01", "category": "Evaluation & monitoring", "item": "Quality is measured", "question": "Is agent output quality checked against defined criteria on a schedule (not only at launch)?", "sampleScore": 2 },
+    { "id": "EV-02", "category": "Evaluation & monitoring", "item": "Drift triggers review", "question": "Is there a threshold (error rate, volume, complaint) that automatically triggers a human review of the workflow?", "sampleScore": 2 }
+  ]
+}

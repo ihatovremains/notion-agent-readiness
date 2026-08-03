@@ -1,0 +1,13 @@
+{
+  "_note": "Fictional example workflow for the demo. All data is illustrative.",
+  "name": "Invoice Processing Agent (fictional example)",
+  "description": "An AI agent that reads incoming vendor invoices, drafts journal entries, and routes exceptions to the finance team.",
+  "operations": [
+    { "name": "Draft invoice fields for a human to enter", "targetLevel": 2 },
+    { "name": "Match an invoice to a purchase order after human pre-approval", "targetLevel": 3 },
+    { "name": "Route a suspected duplicate after human pre-approval", "targetLevel": 3 },
+    { "name": "Post a journal entry under ¥100,000 with post-action audit", "targetLevel": 4 },
+    { "name": "Post a journal entry of ¥100,000 or more within policy", "targetLevel": 5 },
+    { "name": "Reply to a vendor with post-action audit", "targetLevel": 4 }
+  ]
+}
