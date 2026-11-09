@@ -4,6 +4,15 @@
 
 > Status: public-demo prototype. It is designed for conversation and testing, not production authorization, compliance certification, or automated risk approval.
 
+## One example: invoice processing
+
+- **Input.** A team records 12 self-assessed control scores (0–3) in Notion for a fictional invoice workflow.
+- **Rule.** Escalation and decision review each score 1, so local code caps the draft at L3: “AI acts after human approval.”
+- **Output.** The Workflow Charter is a review draft listing operations within that limit, operations above it, and controls to improve.
+- **Change.** Raising both scores to 2 brings the two L4 operations within the limit: posting entries under ¥100,000 and replying to vendors, with human audit afterward.
+- **Still limited.** Raising only one score leaves L3; entries of ¥100,000 or more remain outside the limit at their proposed L5 mode.
+- **Human decision.** People review the scores, evidence notes, and Charter; this prototype neither grants real permissions nor executes invoice operations.
+
 ![Demo: Notion MCP score updates raise the same Workflow Charter from L3 to L4](assets/demo.gif)
 
 *Notion MCP updates two fictional controls; deterministic local code safely regenerates the same Charter page.*
