@@ -13,9 +13,9 @@
 - **Still limited.** Raising only one score leaves L3; entries of ¥100,000 or more remain outside the limit at their proposed L5 mode.
 - **Human decision.** People review the scores, evidence notes, and Charter; this prototype neither grants real permissions nor executes invoice operations.
 
-![Demo: Notion MCP score updates raise the same Workflow Charter from L3 to L4](assets/demo.gif)
+![Four frames from a fictional invoice workflow. Scores of 1/1 and 2/1 give L3 (human approval first). At 2/2 the Charter proposes L4 (human audit afterward). A person chooses the scores, an agent records them in Notion, and local code recalculates the draft. Permissions stay the same.](assets/demo.gif)
 
-*Notion MCP updates two fictional controls; deterministic local code safely regenerates the same Charter page.*
+*A person chooses the fictional scores. The agent records them through Notion MCP, and local code regenerates the draft on the same Charter page. A person decides whether the evidence supports using that draft. The prototype does not verify the scores, enforce a review, or grant permissions.*
 
 ## Why
 
@@ -27,7 +27,7 @@ This project keeps those concerns separate and reviewable:
 flowchart LR
   A["Scores<br/>in a Notion data source"] --> B["Deterministic<br/>weakest-link rule"]
   F["Evidence notes<br/>for human review"] -. context .-> D
-  B --> C["Autonomy ceiling<br/>L2–L5 in this demo"]
+  B --> C["Draft ceiling<br/>L2–L5 in this demo"]
   C --> D["Human-readable<br/>Workflow Charter"]
   D --> E["Control follow-ups"]
   E --> A
@@ -43,7 +43,7 @@ Scores are editable data. The derivation is deterministic code. The output is a 
 2. **Workflow Charter** — a generated draft containing:
    - the current autonomy ceiling and weakest categories;
    - category-level readiness;
-   - operations authorized at their proposed operating mode;
+   - operations whose proposed mode falls within the draft ceiling;
    - operations whose proposed mode is above the ceiling;
    - audit expectations; and
    - the low-scoring controls flagged for follow-up.
@@ -69,7 +69,7 @@ weakest score      = minimum category readiness
 autonomy ceiling   = min(weakest score + 2, L5)
 ```
 
-The ceiling is the highest delegation mode currently authorized. Each workflow operation has a `targetLevel`: its proposed human/AI operating mode, not a risk score.
+The draft ceiling is the highest delegation mode suggested by the current scores. Each workflow operation has a `targetLevel`: its proposed human/AI operating mode, not a risk score.
 
 | Level | Operating mode |
 |---:|---|
@@ -80,11 +80,11 @@ The ceiling is the highest delegation mode currently authorized. Each workflow o
 | L4 | AI acts; human audits afterward |
 | L5 | AI operates autonomously within policy |
 
-An operation at or below the ceiling keeps the human involvement defined by its own target level. An operation above the ceiling is **not authorized at the proposed mode**; it must be downgraded or blocked until the limiting controls improve. The illustrative `score + 2` mapping yields L2–L5; L0 and L1 remain useful operating modes but are not derived as ceilings by this sample rule.
+For operations within the draft ceiling, the Charter lists the human involvement specified by each target level. For operations above it, the Charter proposes lowering the target level or strengthening the controls. The illustrative `score + 2` mapping yields L2–L5; L0 and L1 remain useful operating modes but are not derived as ceilings by this sample rule.
 
 ### Expected sample result
 
-The seed data has two bottlenecks: `AP-02` and `AU-02`, both scored 1. The initial ceiling is therefore **L3**. Raising both to 2 moves the ceiling to **L4**, which unlocks the two L4 demo operations while the L5 high-value posting remains blocked. Raising only one does not change the ceiling—an intentional weakest-link behavior.
+The seed data has two bottlenecks: `AP-02` and `AU-02`, both scored 1. The initial ceiling is therefore **L3**. Raising both to 2 moves the ceiling to **L4**, so the two L4 demo operations fall within the draft ceiling and the L5 high-value posting stays above it. Raising only one does not change the ceiling—an intentional weakest-link behavior.
 
 ## Run locally first
 
@@ -139,8 +139,8 @@ The agent edits scores and evidence notes; deterministic local code derives the 
 1. Run `npm run preview` and briefly show the initial L3 result.
 2. Run `npm run provision`; reveal the Notion database and generated Charter, cropping all workspace and account identifiers.
 3. Use Notion MCP to update AP-02 and AU-02.
-4. Run `npm run regenerate`; show L4 and the newly authorized L4 operations on the same Charter URL.
-5. End on the L5 operation still blocked by the ceiling.
+4. Run `npm run regenerate`; show L4 and the L4 operations now within the draft ceiling on the same Charter URL.
+5. End on the L5 operation still above the draft ceiling.
 
 Never show `.env`, an integration token, private workspace names, real vendor data, or browser account chrome in a recording.
 

@@ -214,7 +214,7 @@ function charterBlocks(charter, workflow) {
       callout: {
         icon: { type: "emoji", emoji: "🧭" },
         rich_text: richText(
-          `Autonomy ceiling: ${levelName(charter.ceiling)}. ` +
+          `Draft for human review. Proposed ceiling: ${levelName(charter.ceiling)}. ` +
             `Weakest control: ${weakest} (score ${charter.weakestScore}/3).`,
         ),
       },
@@ -226,7 +226,7 @@ function charterBlocks(charter, workflow) {
     ...charter.byCategory.map((category) =>
       bullet(`${category.category} — ${category.readiness}/3 (${category.itemCount} items)`),
     ),
-    heading2("✅ Authorized at the proposed operating mode"),
+    heading2("Within the draft ceiling"),
   ];
 
   if (charter.withinCeiling.length) {
@@ -239,7 +239,7 @@ function charterBlocks(charter, workflow) {
     blocks.push(paragraph("None of the proposed operating modes are within the current ceiling."));
   }
 
-  blocks.push(heading2("✋ Not authorized at the proposed operating mode"));
+  blocks.push(heading2("Above the draft ceiling"));
   if (charter.aboveCeiling.length) {
     blocks.push(
       ...charter.aboveCeiling.map((operation) =>

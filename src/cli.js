@@ -52,17 +52,17 @@ function createClient() {
 function printPreview() {
   const charter = deriveCharter(assessment.items, workflow, assessment.categories);
   console.log(`Workflow: ${workflow.name}`);
-  console.log(`Autonomy ceiling: ${levelName(charter.ceiling)}`);
+  console.log(`Draft for human review. Proposed ceiling: ${levelName(charter.ceiling)}`);
   console.log(`Weakest control: ${charter.weakestCategories.join(", ")} (${charter.weakestScore}/3)`);
   console.log("\nCategory readiness");
   for (const category of charter.byCategory) {
     console.log(`  ${category.readiness}/3  ${category.category}`);
   }
-  console.log("\nAuthorized at the proposed operating mode");
+  console.log("\nWithin the draft ceiling");
   for (const operation of charter.withinCeiling) {
     console.log(`  ✓ ${operation.name} (${levelName(operation.targetLevel)})`);
   }
-  console.log("\nNot authorized at the proposed operating mode");
+  console.log("\nAbove the draft ceiling");
   for (const operation of charter.aboveCeiling) {
     console.log(`  ! ${operation.name} (${levelName(operation.targetLevel)})`);
   }
@@ -133,7 +133,7 @@ async function provision() {
   state = { ...state, managedBlockIds };
   writeState(state);
   console.log(`  ✔ ${state.charterUrl}`);
-  console.log(`Done. Current ceiling: ${levelName(charter.ceiling)}.`);
+  console.log(`Done. Proposed ceiling: ${levelName(charter.ceiling)}.`);
 }
 
 async function regenerate() {
@@ -188,7 +188,7 @@ async function regenerate() {
   delete completedState.pendingReplacement;
   writeState(completedState);
   console.log(`  ✔ ${state.charterUrl ?? notionUrl(state.charterPageId)}`);
-  console.log(`Done. Current ceiling: ${levelName(charter.ceiling)}; ${flagUpdates} follow-up flag(s) synchronized.`);
+  console.log(`Done. Proposed ceiling: ${levelName(charter.ceiling)}; ${flagUpdates} follow-up flag(s) synchronized.`);
 }
 
 function printHelp() {

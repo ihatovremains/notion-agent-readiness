@@ -6,6 +6,7 @@ const assessment = require("../data/sample-assessment.json");
 const workflow = require("../data/sample-workflow.json");
 const { deriveCharter } = require("../src/model");
 const {
+  charterBlocks,
   createAssessmentDatabase,
   listAllBlockChildren,
   readAssessment,
@@ -31,6 +32,16 @@ function pageFor(item, overrides = {}) {
     },
   };
 }
+
+test("the generated Charter identifies its proposed limits as a draft", () => {
+  const charter = deriveCharter(assessment.items, workflow, assessment.categories);
+  const blocks = charterBlocks(charter, workflow);
+  assert.match(blocks[0].callout.rich_text[0].text.content, /^Draft for human review\. Proposed ceiling: L3/);
+  const headings = blocks.filter((block) => block.type === "heading_2")
+    .map((block) => block.heading_2.rich_text[0].text.content);
+  assert.ok(headings.includes("Within the draft ceiling"));
+  assert.ok(headings.includes("Above the draft ceiling"));
+});
 
 test("database creation uses a 2025+ initial data source schema", async () => {
   let createPayload;
