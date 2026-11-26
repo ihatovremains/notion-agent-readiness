@@ -4,6 +4,13 @@
 
 > Status: public-demo prototype. It is designed for conversation and testing, not production authorization, compliance certification, or automated risk approval.
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/notion-opening-still.webp">
+  <img src="assets/notion-opening.gif" alt="In the fictional invoice workflow, escalation and decision review scores of 1/1 and 2/1 give a draft ceiling of L3. At 2/2 it rises to L4. The prototype grants no permissions." width="520">
+</picture>
+
+[Invoice demo](assets/demo.gif) · [Decision model](#decision-model) · [Scoring code](src/model.js)
+
 ## One example: invoice processing
 
 - **Input.** A team records 12 self-assessed control scores (0–3) in Notion for a fictional invoice workflow.
@@ -12,8 +19,6 @@
 - **Change.** Raising both scores to 2 brings the two L4 operations within the limit: posting entries under ¥100,000 and replying to vendors, with human audit afterward.
 - **Still limited.** Raising only one score leaves L3; entries of ¥100,000 or more remain outside the limit at their proposed L5 mode.
 - **Human decision.** People review the scores, evidence notes, and Charter; this prototype neither grants real permissions nor executes invoice operations.
-
-![Four frames from a fictional invoice workflow. Scores of 1/1 and 2/1 give L3 (human approval first). At 2/2 the Charter proposes L4 (human audit afterward). A person chooses the scores, an agent records them in Notion, and local code recalculates the draft. Permissions stay the same.](assets/demo.gif)
 
 *A person chooses the fictional scores. The agent records them through Notion MCP, and local code regenerates the draft on the same Charter page. A person decides whether the evidence supports using that draft. The prototype does not verify the scores, enforce a review, or grant permissions.*
 
