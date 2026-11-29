@@ -22,23 +22,11 @@ When could an agent post an invoice entry under ¥100,000 before a person review
 - **Still limited.** Raising only one score leaves L3; entries of ¥100,000 or more remain outside the limit at their proposed L5 mode.
 - **Human decision.** People review the scores, evidence notes, and Charter; this prototype neither grants real permissions nor executes invoice operations.
 
-*A person chooses the fictional scores. The agent records them through Notion MCP, and local code regenerates the draft on the same Charter page. A person decides whether the evidence supports using that draft. The prototype does not verify the scores, enforce a review, or grant permissions.*
+*A person chooses the fictional scores. A coding agent records them through Notion MCP, and local code regenerates the draft on the same Charter page. A person decides whether the evidence supports using that draft. The prototype does not verify the scores, enforce a review, or grant permissions.*
 
 ## Why
 
 An enterprise agent needs more than a capable model. Teams still have to make its responsibility boundary explicit: what operating mode is proposed, which controls are weak, where a human remains in the loop, and what must be auditable.
-
-This project keeps those concerns separate and reviewable:
-
-```mermaid
-flowchart LR
-  A["Scores<br/>in a Notion data source"] --> B["Deterministic<br/>weakest-link rule"]
-  F["Evidence notes<br/>for human review"] -. context .-> D
-  B --> C["Draft ceiling<br/>L2–L5 in this demo"]
-  C --> D["Human-readable<br/>Workflow Charter"]
-  D --> E["Control follow-ups"]
-  E --> A
-```
 
 Scores are editable data. The derivation is deterministic code. The output is a page a non-engineer can challenge. That separation—not the sample scoring formula—is the main design idea.
 
