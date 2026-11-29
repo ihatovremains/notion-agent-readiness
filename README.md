@@ -9,6 +9,8 @@
   <img src="assets/notion-opening.gif" alt="In the fictional invoice workflow, escalation and decision review scores of 1/1 and 2/1 give a draft ceiling of L3. At 2/2 it rises to L4. The prototype grants no permissions." width="520">
 </picture>
 
+When could an agent post an invoice entry under ¥100,000 before a person reviews it? In this demo, raising the escalation score alone kept prior approval in the draft. Only when the decision-review score rose too did the draft propose an audit after posting. The team still decides whether the evidence supports that change.
+
 [Invoice demo](assets/demo.gif) · [Decision model](#decision-model) · [Scoring code](src/model.js)
 
 ## One example: invoice processing
