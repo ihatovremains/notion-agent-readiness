@@ -4,6 +4,8 @@
 
 > Status: public-demo prototype. It is designed for conversation and testing, not production authorization, compliance certification, or automated risk approval.
 
+*Created with AI-assisted design and code; the concept, direction, and final decisions are mine.*
+
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/notion-opening-still.webp">
   <img src="assets/notion-opening.gif" alt="In the fictional invoice workflow, escalation and decision review scores of 1/1 and 2/1 give a draft ceiling of L3. At 2/2 it rises to L4. The prototype grants no permissions." width="520">
